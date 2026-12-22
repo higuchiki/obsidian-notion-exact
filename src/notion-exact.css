@@ -1,0 +1,382 @@
+/* ============================================================
+   Notion Exact
+   土台テーマ Obsidianotion 2.0.4 に重ねて、Notionのダーク表示・
+   ライト表示の実測値（2026-12-22 計測）にそろえる差分。
+   ============================================================ */
+
+/* ---------- 1. 色（ダークとライト） ---------- */
+.theme-dark {
+  --n-text: rgb(240, 239, 237);
+  --n-text-2: rgb(188, 186, 182);
+  --n-text-3: rgb(125, 122, 117);
+  --n-page: rgb(25, 25, 25);
+  --n-side: rgb(32, 32, 32);
+  --n-line: rgb(56, 56, 54);
+  --n-hair: rgba(255, 255, 235, 0.1);
+  --n-code-bg: rgba(255, 255, 255, 0.055);
+  --n-code-text: rgb(207, 81, 72);
+  --n-codeblock-bg: rgba(252, 252, 252, 0.03);
+  --n-under: rgba(255, 255, 255, 0.282);
+  --n-box: rgb(230, 229, 227);
+  --n-callout-bg: rgb(56, 56, 54);
+  --n-th-bg: rgba(255, 255, 255, 0.03);
+  --n-side-line: rgb(44, 44, 43);
+  --n-hover: rgba(255, 255, 255, 0.055);
+  --n-active: rgba(255, 255, 255, 0.055);
+  --n-key: rgb(102, 162, 204); --n-func: rgb(236, 236, 147); --n-str: rgb(189, 224, 82);
+  --n-com: rgb(153, 128, 102); --n-op: rgb(245, 184, 61); --n-punc: rgba(240, 239, 237, 0.7);
+}
+.theme-light {
+  --n-text: rgb(44, 44, 43);
+  --n-text-2: rgb(95, 94, 89);
+  --n-text-3: rgb(142, 139, 134);
+  --n-page: rgb(255, 255, 255);
+  --n-side: rgb(249, 248, 247);
+  --n-line: rgb(230, 229, 227);
+  --n-hair: rgba(28, 19, 1, 0.11);
+  --n-code-bg: rgba(33, 27, 23, 0.05);
+  --n-code-text: rgb(207, 81, 72);
+  --n-codeblock-bg: rgba(66, 35, 3, 0.03);
+  --n-under: rgba(55, 53, 47, 0.4);
+  --n-box: rgb(56, 56, 54);
+  --n-callout-bg: rgb(240, 239, 237);
+  --n-th-bg: rgb(247, 246, 243);
+  --n-side-line: rgb(240, 239, 237);
+  --n-hover: rgba(33, 27, 23, 0.05);
+  --n-active: rgba(42, 28, 0, 0.07);
+  --n-key: rgb(0, 119, 170); --n-func: rgb(221, 74, 104); --n-str: rgb(102, 153, 0);
+  --n-com: rgb(112, 128, 144); --n-op: rgb(154, 110, 58); --n-punc: rgb(153, 153, 153);
+}
+body:is(.theme-dark, .theme-light) {
+  --background-primary: var(--n-page);
+  --background-primary-alt: var(--n-page);
+  --background-secondary: var(--n-side);
+  --background-secondary-alt: var(--n-side);
+  --titlebar-background: var(--n-side);
+  --titlebar-background-focused: var(--n-side);
+  --tab-container-background: var(--n-side);
+  --ribbon-background: var(--n-side);
+  --divider-color: var(--n-side-line);
+  --text-normal: var(--n-text);
+  --text-muted: var(--n-text-2);
+  --text-faint: var(--n-text-3);
+  --nav-item-color: var(--n-text-2);
+  --nav-item-color-active: var(--n-text);
+  --nav-item-color-hover: var(--n-text-2);
+  --nav-item-background-active: var(--n-active);
+  --nav-item-background-hover: var(--n-hover);
+  --interactive-accent: rgb(39, 131, 222);
+  --interactive-accent-hover: rgb(39, 131, 222);
+  --checkbox-color: rgb(39, 131, 222);
+  --checkbox-color-hover: rgb(39, 131, 222);
+  --checkbox-border-color: var(--n-box);
+  --checkbox-border-color-hover: var(--n-box);
+  --checkbox-marker-color: #fff;
+  --blockquote-border-color: var(--n-text);
+  --hr-color: var(--n-hair);
+  --table-border-color: var(--n-line);
+  --table-header-border-color: var(--n-line);
+  --code-normal: var(--n-text);
+  --code-background: var(--n-codeblock-bg);
+  --code-keyword: var(--n-key);
+  --code-function: var(--n-func);
+  --code-string: var(--n-str);
+  --code-comment: var(--n-com);
+  --code-operator: var(--n-op);
+  --code-punctuation: var(--n-punc);
+  --code-property: var(--n-text);
+  --list-marker-color: var(--n-text);
+  --list-marker-color-hover: var(--n-text);
+  --list-marker-color-collapsed: var(--n-text);
+}
+
+/* ---------- 2. 文字と本文の幅 ---------- */
+body:is(.theme-dark, .theme-light) {
+  --font-text-theme: ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica,
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, Arial, sans-serif;
+  --font-monospace-theme: SFMono-Regular, Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace;
+  --font-text-size: 16px;
+  --line-height-normal: 24px;
+  --file-line-width: 704px;
+  --file-margins: 104px;
+  --bold-weight: 600;
+  --h1-size: 30px; --h1-line-height: 39px;   --h1-weight: 600;
+  --h2-size: 24px; --h2-line-height: 31.2px; --h2-weight: 600;
+  --h3-size: 20px; --h3-line-height: 26px;   --h3-weight: 600;
+  --h4-size: 18px; --h4-line-height: 23.4px; --h4-weight: 600;
+  --h5-size: 16px; --h5-line-height: 24px;   --h5-weight: 600;
+  --h6-size: 16px; --h6-line-height: 24px;   --h6-weight: 600;
+  --inline-title-size: 40px; --inline-title-line-height: 48px; --inline-title-weight: 700;
+  --checkbox-radius: 1.5px;
+  --list-indent: 32px;
+  --list-spacing: 0;
+  --p-spacing: 16px;
+  --blockquote-border-thickness: 3px;
+  --indentation-guide-width: 0;
+  --indentation-guide-width-active: 0;
+}
+.inline-title,
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header { letter-spacing: normal !important; }
+.inline-title { margin: 0 0 24px !important; padding: 0 !important; border: 0 !important; }
+
+/* 表のセルの中にも小さな編集欄があるので、いちばん外側だけに当てる。
+   左右の余白は通常104px、狭い窓では本文482pxを優先して縮める */
+.workspace-leaf-content .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller,
+.workspace-leaf-content .markdown-reading-view > .markdown-preview-view {
+  padding: 100px clamp(24px, calc((100% - 482px) / 2), 104px) 30vh !important;
+}
+
+/* 太字・リンク・行内コード */
+.markdown-rendered strong, .cm-s-obsidian .cm-strong { font-weight: 600; color: inherit; }
+.markdown-rendered a:not(.tag),
+.cm-s-obsidian .cm-line :is(.cm-link, .cm-hmd-internal-link) .cm-underline,
+.cm-s-obsidian .cm-line .cm-url .cm-underline {
+  color: var(--n-text, var(--text-normal)) !important;
+  opacity: 0.7;
+  text-decoration: underline 0.8px var(--n-under, currentColor) !important;
+}
+.external-link { background: none !important; padding: 0 !important; }
+.cm-s-obsidian .cm-line .cm-link, .cm-s-obsidian .cm-line .cm-hmd-internal-link { text-decoration: none; }
+.markdown-source-view.mod-cm6 .external-link { display: none; }
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian .cm-line span.cm-inline-code:not(.cm-formatting) {
+  font-family: var(--font-monospace-theme);
+  font-size: 13.6px !important;
+  color: var(--n-code-text, rgb(207, 81, 72)) !important;
+  background: var(--n-code-bg, rgba(0, 0, 0, 0.055)) !important;
+  border: 0;
+  border-radius: 4px;
+  padding: 2.72px 5.44px !important;
+  line-height: normal;
+}
+
+/* ---------- 3. 編集画面（ライブプレビュー） ---------- */
+.is-live-preview .cm-line { padding-inline: 0; }
+/* 段落と段落の間の空行 = Notionの段落間16px */
+.is-live-preview .cm-line:not([class*="HyperMD"]):has(> br:only-child) { line-height: 16px; }
+
+.is-live-preview .cm-line.HyperMD-header { padding-bottom: 0; }
+.is-live-preview .cm-line.HyperMD-header-1 { padding-top: 24px !important; line-height: 39px; }
+.is-live-preview .cm-line.HyperMD-header-2 { padding-top: 20px !important; line-height: 31.2px; }
+.is-live-preview .cm-line.HyperMD-header-3 { padding-top: 16px !important; line-height: 26px; }
+.is-live-preview .cm-line.HyperMD-header-4 { padding-top: 11.6px !important; line-height: 23.4px; }
+.is-live-preview .cm-line:is(.HyperMD-header-5, .HyperMD-header-6) { padding-top: 8px !important; line-height: 24px; }
+
+/* 箇条書き・番号・タスク：文字の頭は段ごとに 30 → 62 → 94px */
+.is-live-preview .cm-line.HyperMD-list-line { padding-top: 0; padding-bottom: 0; line-height: 24px; }
+.is-live-preview .cm-line.HyperMD-list-line + .cm-line.HyperMD-list-line { padding-top: 6px; }
+.is-live-preview .cm-line.HyperMD-list-line-1 { --n-x: 30px; }
+.is-live-preview .cm-line.HyperMD-list-line-2 { --n-x: 62px; }
+.is-live-preview .cm-line.HyperMD-list-line-3 { --n-x: 94px; }
+.is-live-preview .cm-line.HyperMD-list-line-4 { --n-x: 126px; }
+.is-live-preview .cm-line.HyperMD-list-line-5 { --n-x: 158px; }
+.is-live-preview .cm-line.HyperMD-list-line-6 { --n-x: 190px; }
+.is-live-preview .cm-line.HyperMD-list-line-7 { --n-x: 222px; }
+.is-live-preview .cm-line.HyperMD-list-line-8 { --n-x: 254px; }
+.is-live-preview .cm-line.HyperMD-list-line-9 { --n-x: 286px; }
+.is-live-preview .cm-line.HyperMD-list-line-10 { --n-x: 318px; }
+.is-live-preview .cm-line:is(.HyperMD-list-line-1, .HyperMD-list-line-2, .HyperMD-list-line-3, .HyperMD-list-line-4, .HyperMD-list-line-5, .HyperMD-list-line-6, .HyperMD-list-line-7, .HyperMD-list-line-8, .HyperMD-list-line-9, .HyperMD-list-line-10) {
+  padding-inline-start: var(--n-x) !important;
+  text-indent: calc(var(--n-x) * -1) !important;
+}
+.is-live-preview .HyperMD-list-line .cm-hmd-list-indent .cm-indent {
+  display: inline-block; width: 32px !important; min-width: 32px; text-indent: 0; overflow: hidden; vertical-align: top; height: 24px;
+}
+.is-live-preview .HyperMD-list-line .cm-hmd-list-indent .cm-indent::before { display: none; }
+.is-live-preview .HyperMD-list-line .cm-formatting-list {
+  display: inline-block; min-width: 30px; text-indent: 0; white-space: pre; box-sizing: border-box; padding: 0; margin: 0; letter-spacing: 0;
+}
+.is-live-preview .HyperMD-list-line .cm-formatting-list-ul { width: 30px; }
+.is-live-preview .HyperMD-list-line .cm-formatting-list-ol { color: var(--text-normal); }
+.is-live-preview .HyperMD-list-line .list-number { color: var(--text-normal); display: inline-block; min-width: 24px; text-align: center; padding: 0; margin: 0; white-space: normal; }
+.is-live-preview .HyperMD-list-line .list-bullet { display: inline-block; width: 24px; height: 24px; text-align: center; font-size: 0; vertical-align: top; }
+.is-live-preview .HyperMD-list-line .task-list-label {
+  display: inline-block; width: 25.8px; text-indent: 0; padding: 0; margin: 0; line-height: 24px; vertical-align: top;
+}
+
+/* 引用 */
+.is-live-preview .cm-line.HyperMD-quote.HyperMD-quote-1 { padding-inline-start: 25px !important; text-indent: 0 !important; }
+.is-live-preview .cm-line:not(.cm-active) .cm-formatting-quote-1 { display: none; }
+
+/* 区切り線 */
+.is-live-preview .hr.cm-line { height: 1px; line-height: 1px; padding: 0; overflow: visible; }
+.is-live-preview .hr.cm-line hr { margin: 0; border-top: 1px solid var(--hr-color); }
+.is-live-preview .hr.cm-line br { display: none; }
+.is-live-preview .cm-line:has(> br:only-child):has(+ .hr),
+.is-live-preview .hr + .cm-line:has(> br:only-child) { line-height: 14px !important; }
+
+/* コードブロック */
+.is-live-preview .cm-line.HyperMD-codeblock {
+  font-family: var(--font-monospace-theme); font-size: 13.6px; line-height: 20.4px; padding-inline: 22px !important;
+}
+.is-live-preview .cm-line:is(.HyperMD-codeblock-begin, .HyperMD-codeblock-end) { height: 36px; line-height: 36px; overflow: hidden; }
+.is-live-preview .cm-line.HyperMD-codeblock-bg { background: var(--n-codeblock-bg, var(--code-background)); border: 0; }
+.is-live-preview .cm-line.HyperMD-codeblock-begin-bg { border-radius: 10px 10px 0 0; }
+.is-live-preview .cm-line.HyperMD-codeblock-end-bg { border-radius: 0 0 10px 10px; }
+
+/* 表・コールアウト */
+.is-live-preview .cm-table-widget { padding: 8px 16px 24px !important; margin: 0 !important; }
+.is-live-preview .cm-table-widget .table-wrapper { padding: 0; margin: 0; }
+.is-live-preview .cm-table-widget .table-cell-wrapper { padding: 0 !important; min-height: 20px; line-height: 20px; }
+.is-live-preview .cm-callout .callout { margin: 0; }
+
+/* ---------- 4. 部品（両方の画面） ---------- */
+/* 記号は段ごとに • → ◦ → ▪ をくり返す */
+.list-bullet::after {
+  content: "•" !important; position: static !important; display: inline-block; width: auto !important; height: 24px !important;
+  background: none !important; box-shadow: none !important; border: 0 !important; transform: none !important; margin: 0 !important;
+  font: 400 24px/24px Arial, sans-serif; color: var(--text-normal); vertical-align: top; text-indent: 0;
+}
+.is-live-preview :is(.HyperMD-list-line-2, .HyperMD-list-line-5, .HyperMD-list-line-8) .list-bullet::after,
+.markdown-rendered li li > .list-bullet::after,
+.markdown-rendered li li li li li > .list-bullet::after { content: "◦" !important; }
+.is-live-preview :is(.HyperMD-list-line-3, .HyperMD-list-line-6) .list-bullet::after,
+.markdown-rendered li li li > .list-bullet::after { content: "▪" !important; }
+.markdown-rendered li li li li > .list-bullet::after { content: "•" !important; }
+.task-list-item-checkbox, .markdown-rendered .task-list-item-checkbox {
+  --checkbox-size: 16px;
+  width: 16px; height: 16px; border-width: 1.5px; border-radius: 1.5px !important; margin: 4px 0 0 4px !important; top: 0; vertical-align: top;
+}
+.is-live-preview .HyperMD-task-line[data-task="x"],
+.markdown-rendered li.task-list-item.is-checked[data-task="x"] { color: color-mix(in srgb, var(--text-normal) 70%, transparent); }
+.is-live-preview .HyperMD-task-line[data-task="x"] > [class*="cm-list-"] {
+  opacity: 0.7; text-decoration: line-through color-mix(in srgb, var(--n-text) 50%, transparent); color: var(--text-normal);
+}
+.is-live-preview .HyperMD-task-line[data-task="x"] { text-decoration: none; }
+
+.markdown-rendered table { margin: 0; border-collapse: collapse; }
+.markdown-rendered :is(th, td) {
+  font-size: 14px; line-height: 20px; min-width: 120px !important; padding: 7px 9px !important;
+  border: 1px solid var(--table-border-color) !important; vertical-align: top; text-align: start; color: var(--text-normal);
+}
+.markdown-rendered th { font-weight: 500 !important; background: var(--n-th-bg, rgb(247, 246, 243)) !important; }
+.markdown-rendered tbody tr, .markdown-rendered tbody tr:hover { background: none !important; }
+
+.callout {
+  background: var(--n-callout-bg, rgb(241, 241, 239)) !important; border: 1px solid transparent !important; border-radius: 10px !important;
+  padding: 20px 12px !important; mix-blend-mode: normal;
+}
+.callout .callout-title { color: var(--text-normal); padding: 0; gap: 8px; line-height: 24px; font-size: 16px; }
+.callout .callout-title-inner { font-weight: 600; line-height: 24px; }
+.callout .callout-icon { width: 24px; justify-content: center; flex: 0 0 24px; }
+.callout .callout-content { padding: 0 0 0 32px; background: none; }
+.callout .callout-content > :first-child { margin-top: 0; }
+.callout .callout-content > :last-child { margin-bottom: 0; }
+
+/* ---------- 5. 閲覧画面（リーディングビュー） ---------- */
+.markdown-preview-view .markdown-preview-sizer > div > :is(p, ul, ol, blockquote, pre, .callout) { margin-block: 0 16px; }
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) { margin-bottom: 16px !important; padding: 0; border: 0; }
+.markdown-rendered h1 { margin-top: 40px !important; }
+.markdown-rendered h2 { margin-top: 36px !important; }
+.markdown-rendered h3 { margin-top: 32px !important; }
+.markdown-rendered h4 { margin-top: 27.6px !important; }
+.markdown-rendered :is(h5, h6) { margin-top: 24px !important; }
+
+.markdown-rendered :is(ul, ol) { padding-inline-start: 0; margin-block: 0; }
+.markdown-rendered li { margin-inline-start: 30px !important; padding: 0 !important; line-height: 24px; }
+.markdown-rendered li + li { margin-top: 6px; }
+.markdown-rendered li > :is(ul, ol) { margin: 6px 0 0 2px !important; padding: 0 !important; border: 0; }
+.markdown-rendered li > :is(ul, ol)::before { display: none; }
+.markdown-rendered ol > li::marker { color: var(--text-normal); }
+.markdown-rendered li > .list-bullet { float: left; width: 24px; height: 24px; margin-inline-start: -30px; text-align: center; font-size: 0; }
+.markdown-rendered ol > li:not(.task-list-item) { list-style: none; }
+.markdown-rendered ol > li:not(.task-list-item)::before {
+  content: counter(list-item) "."; float: left; min-width: 24px; margin-inline-start: -30px; text-align: center; color: var(--text-normal); padding-inline-end: 4px; box-sizing: border-box;
+}
+.markdown-rendered .task-list-item { list-style: none; }
+.markdown-rendered .task-list-item > .task-list-item-checkbox,
+.markdown-rendered .task-list-item > p > .task-list-item-checkbox { margin: 4px 10px 0 -26px !important; }
+.markdown-rendered .task-list-item.is-checked[data-task="x"] { text-decoration: line-through color-mix(in srgb, var(--n-text) 50%, transparent); }
+
+.markdown-rendered blockquote { padding: 0 22px !important; margin-inline: 0; color: var(--text-normal); border-inline-start: 3px solid var(--blockquote-border-color); }
+.markdown-rendered blockquote > p { margin: 0; }
+.markdown-rendered hr { margin: -2px 0 14px; border-top: 1px solid var(--hr-color); }
+.markdown-rendered pre { background: var(--n-codeblock-bg, var(--code-background)) !important; border: 0 !important; border-radius: 10px; padding: 36px 22px !important; }
+.markdown-rendered pre code { font-family: var(--font-monospace-theme); font-size: 13.6px; line-height: 20.4px; padding: 0; background: none; display: block; }
+.markdown-preview-view .el-table { padding: 8px 0 40px; }
+
+/* ---------- 6. サイドバー ---------- */
+.nav-file-title, .nav-folder-title, .tree-item-self {
+  font-size: 14px; line-height: 21px; font-weight: 400; border-radius: 6px;
+}
+.nav-files-container :is(.nav-file-title, .nav-folder-title) { min-height: 30px; padding-block: 4.5px; margin-bottom: 0; }
+/* 言語名とコピーボタンは、Notionと同じくマウスを乗せたときだけ */
+.code-block-flair, .markdown-rendered .copy-code-button { opacity: 0; transition: opacity 0.1s; }
+.HyperMD-codeblock-begin:hover .code-block-flair, .markdown-rendered pre:hover .copy-code-button { opacity: 1; }
+
+/* ---------- 7. 実測で詰めた微調整 ---------- */
+/* 区切り線のすぐ後の見出しは、Notionだと少し広い */
+.is-live-preview .hr + .cm-line + .cm-line.HyperMD-header-1 { padding-top: 34.6px !important; }
+.is-live-preview .hr + .cm-line + .cm-line.HyperMD-header-2 { padding-top: 30.6px !important; }
+.is-live-preview .hr + .cm-line + .cm-line.HyperMD-header-3 { padding-top: 26.6px !important; }
+.is-live-preview .hr + .cm-line + .cm-line.HyperMD-header-4 { padding-top: 22.2px !important; }
+.markdown-rendered .el-hr + .el-h1 h1 { margin-top: 48.6px !important; }
+.markdown-rendered .el-hr + .el-h2 h2 { margin-top: 44.6px !important; }
+.markdown-rendered .el-hr + .el-h3 h3 { margin-top: 40.6px !important; }
+.markdown-rendered .el-hr + .el-h4 h4 { margin-top: 36.2px !important; }
+.is-live-preview .HyperMD-list-line .task-list-label { height: 24px; }
+.is-live-preview .HyperMD-list-line .task-list-item-checkbox { display: block; margin: 4px 0 0 4px !important; transform: none; }
+.cm-s-obsidian .HyperMD-codeblock .cm-def { color: var(--code-function); }
+.nav-files-container :is(.nav-file-title, .nav-folder-title) { color: var(--nav-item-color); }
+.nav-files-container .nav-file-title.is-active { color: var(--nav-item-color-active); }
+.task-list-item-checkbox { border-width: 1.5px !important; }
+.is-live-preview .HyperMD-list-line .task-list-item-checkbox { margin-top: 5.3px !important; }
+.is-live-preview .cm-line.HyperMD-quote.HyperMD-quote-1 { padding-inline-end: 22px; }
+.markdown-rendered .task-list-item.is-checked[data-task="x"] { color: color-mix(in srgb, var(--text-normal) 70%, transparent); }
+.markdown-rendered .task-list-item.is-checked > :is(ul, ol) { display: inline-block; width: 100%; color: var(--text-normal); }
+.nav-files-container :is(.nav-file-title, .nav-folder-title) { color: var(--nav-item-color) !important; }
+.nav-files-container .nav-file-title.is-active { color: var(--nav-item-color-active) !important; }
+/* 空行を入れずに書いた文書でも、Notionの段落間16pxにする */
+.is-live-preview .cm-line.HyperMD-header + .cm-line:not(.HyperMD-header, .HyperMD-codeblock, .hr):not(:has(> br:only-child)) { padding-top: 16px; }
+.is-live-preview .cm-line.HyperMD-header + .cm-table-widget { padding-top: 24px !important; }
+.is-live-preview .cm-line:not([class*="HyperMD"], .hr):not(:has(> br:only-child)) + .cm-line.HyperMD-list-line { padding-top: 16px; }
+.is-live-preview .cm-line.HyperMD-list-line + .cm-line:not([class*="HyperMD"], .hr):not(:has(> br:only-child)) { padding-top: 16px; }
+.is-live-preview .cm-line:not(.HyperMD-header, .hr):not(:has(> br:only-child)) + .cm-line.HyperMD-header-1 { padding-top: 40px !important; }
+.is-live-preview .cm-line:not(.HyperMD-header, .hr):not(:has(> br:only-child)) + .cm-line.HyperMD-header-2 { padding-top: 36px !important; }
+.is-live-preview .cm-line:not(.HyperMD-header, .hr):not(:has(> br:only-child)) + .cm-line.HyperMD-header-3 { padding-top: 32px !important; }
+.is-live-preview .cm-line:not(.HyperMD-header, .hr):not(:has(> br:only-child)) + .cm-line.HyperMD-header-4 { padding-top: 27.6px !important; }
+/* 字下げがタブでもスペース2〜4個でも、段の幅を同じにする */
+.is-live-preview .HyperMD-list-line .cm-hmd-list-indent {
+  display: inline-block; width: calc(var(--n-x) - 30px); height: 24px; overflow: hidden; white-space: pre; text-indent: 0; vertical-align: top;
+}
+
+/* ---------- 8. 試用で見つかった不具合の修正 ---------- */
+.table-cell-wrapper .cm-scroller { padding: 0 !important; }
+.table-cell-wrapper .cm-content { padding: 0 !important; }
+.table-cell-wrapper .cm-line, .is-live-preview .table-cell-wrapper .cm-line:has(> br:only-child) { padding: 0 !important; line-height: 20px !important; }
+/* 記号のくり返しを10段目まで両画面でそろえる */
+.is-live-preview .HyperMD-list-line:is(.HyperMD-list-line-2, .HyperMD-list-line-5, .HyperMD-list-line-8) .list-bullet::after { content: "◦" !important; }
+.is-live-preview .HyperMD-list-line:is(.HyperMD-list-line-3, .HyperMD-list-line-6, .HyperMD-list-line-9) .list-bullet::after { content: "▪" !important; }
+.markdown-rendered li li li li li > .list-bullet::after { content: "◦" !important; }
+.markdown-rendered li li li li li li > .list-bullet::after { content: "▪" !important; }
+.markdown-rendered li li li li li li li > .list-bullet::after { content: "•" !important; }
+.markdown-rendered li li li li li li li li > .list-bullet::after { content: "◦" !important; }
+.markdown-rendered li li li li li li li li li > .list-bullet::after { content: "▪" !important; }
+.markdown-rendered li li li li li li li li li li > .list-bullet::after { content: "•" !important; }
+/* タグは両画面とも同じ、控えめな灰色 */
+.markdown-rendered a.tag, .cm-s-obsidian .cm-line :is(.cm-hashtag-begin, .cm-hashtag-end) {
+  color: var(--text-normal) !important; background: var(--n-code-bg, rgba(0, 0, 0, 0.055)) !important; border: 0 !important;
+  font-size: 14px; line-height: 20px; text-decoration: none !important; padding-block: 1px !important;
+}
+.markdown-rendered a.tag { border-radius: 4px !important; padding-inline: 6px !important; }
+.cm-s-obsidian .cm-line .cm-hashtag-begin { border-radius: 4px 0 0 4px !important; padding-inline: 6px 0 !important; }
+.cm-s-obsidian .cm-line .cm-hashtag-end { border-radius: 0 4px 4px 0 !important; padding-inline: 0 6px !important; }
+/* 土台テーマが明るい色で固定している部分を、ダーク表示用に直す */
+body:is(.theme-dark, .theme-light) :is(.nav-folder-title, .nav-file-title) {
+  --nav-item-color: var(--n-text-2); --nav-item-color-hover: var(--n-text-2); --nav-item-color-active: var(--n-text);
+  --nav-item-color-selected: var(--n-text); --nav-item-background-hover: var(--n-hover);
+  --nav-item-background-active: var(--n-active); --nav-item-background-selected: var(--n-active);
+}
+.theme-dark .setting-item-name { color: var(--n-text); }
+.theme-dark .setting-item-description { color: var(--n-text-2); }
+.theme-dark .vertical-tab-header { --modal-sidebar-background: var(--n-side); }
+.theme-dark .modal.mod-settings, .theme-dark .mod-settings, .theme-dark { --setting-items-background: var(--n-side); }
+.theme-dark .vertical-tab-nav-item { color: var(--n-text-2); }
+.theme-dark .vertical-tab-nav-item svg { color: var(--n-text-2); }
+.theme-dark .vertical-tab-nav-item:is(:hover, .is-active) { background-color: rgba(255, 255, 255, 0.055); color: var(--n-text); }
+.theme-dark .vertical-tab-header-group-title { color: var(--n-text-2); }
+.theme-dark :is(select, .dropdown) { background-color: rgb(44, 44, 43) !important; color: var(--n-text) !important; border-color: rgba(255, 255, 235, 0.1) !important; }
+.theme-dark :is(select, .dropdown):hover { background-color: rgb(56, 56, 54) !important; }
+/* 狭い窓で深い箇条書きがはみ出さないように折り返す */
+.markdown-rendered li { overflow-wrap: anywhere; }
