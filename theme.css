@@ -1623,5 +1623,5 @@ body:is(.theme-dark, .theme-light) :is(.nav-folder-title, .nav-file-title) {
 /* 通知とツールチップ：土台のテーマはダークで白地に白文字になる */
 .theme-dark { --background-modifier-message: rgb(56, 56, 54); }
 /* 引用の中の箇条書き（編集画面）：字下げの空白は引用の記号と同じ部品に入っているので、記号だけを消す */
-.is-live-preview .cm-line.HyperMD-quote:not(.cm-active) .cm-formatting-quote:has(.cm-indent) { display: inline; font-size: 0; }
+.is-live-preview .cm-line.HyperMD-quote:not(.cm-active) .cm-formatting-quote:has(.cm-indent) { display: inline; font-size: 0; line-height: 0; }
 .is-live-preview .cm-line.HyperMD-quote:not(.cm-active) .cm-formatting-quote .cm-indent { display: inline-block; width: 32px; height: 1px; overflow: hidden; vertical-align: top; }
