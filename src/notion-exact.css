@@ -138,7 +138,8 @@ body:is(.theme-dark, .theme-light) {
 }
 .external-link { background: none !important; padding: 0 !important; }
 .cm-s-obsidian .cm-line .cm-link, .cm-s-obsidian .cm-line .cm-hmd-internal-link { text-decoration: none; }
-.markdown-source-view.mod-cm6 .external-link { display: none; }
+/* 外部リンクの矢印だけを消す（表やコールアウトの中のリンク本体は a.external-link なので当てない） */
+.markdown-source-view.mod-cm6 .cm-line span.external-link { display: none; }
 .markdown-rendered :not(pre) > code,
 .cm-s-obsidian .cm-line span.cm-inline-code:not(.cm-formatting) {
   font-family: var(--font-monospace-theme);
@@ -380,3 +381,36 @@ body:is(.theme-dark, .theme-light) :is(.nav-folder-title, .nav-file-title) {
 .theme-dark :is(select, .dropdown):hover { background-color: rgb(56, 56, 54) !important; }
 /* 狭い窓で深い箇条書きがはみ出さないように折り返す */
 .markdown-rendered li { overflow-wrap: anywhere; }
+
+/* 引用の入れ子（編集画面）：1段ごとに25pxずつ下げ、段の数だけ左線を引く */
+.is-live-preview .cm-line.HyperMD-quote:is(.HyperMD-quote-2, .HyperMD-quote-3, .HyperMD-quote-4) {
+  text-indent: 0 !important; padding-inline-end: 22px;
+  background-repeat: no-repeat;
+  --n-bar: linear-gradient(var(--blockquote-border-color), var(--blockquote-border-color));
+}
+.is-live-preview .cm-line.HyperMD-quote.HyperMD-quote-2 {
+  padding-inline-start: 50px !important;
+  background-image: var(--n-bar); background-position: 25px 100%; background-size: 3px var(--n-new, 100%);
+}
+.is-live-preview .cm-line.HyperMD-quote.HyperMD-quote-3 {
+  padding-inline-start: 75px !important;
+  background-image: var(--n-bar), var(--n-bar); background-position: 25px 100%, 50px 100%; background-size: 3px 100%, 3px var(--n-new, 100%);
+}
+.is-live-preview .cm-line.HyperMD-quote.HyperMD-quote-4 {
+  padding-inline-start: 100px !important;
+  background-image: var(--n-bar), var(--n-bar), var(--n-bar); background-position: 25px 100%, 50px 100%, 75px 100%;
+  background-size: 3px 100%, 3px 100%, 3px var(--n-new, 100%);
+}
+.is-live-preview .cm-line:is(.HyperMD-quote-1 + .HyperMD-quote-2, .HyperMD-quote-2 + .HyperMD-quote-3, .HyperMD-quote-3 + .HyperMD-quote-4) {
+  padding-top: 16px; --n-new: calc(100% - 16px);
+}
+.is-live-preview .cm-line.HyperMD-quote:not(.cm-active) :is(.cm-formatting-quote, .cm-blockquote-border) { display: none; }
+/* 表のすぐ後の見出し（閲覧画面）を編集画面とそろえる */
+.markdown-rendered .el-table + .el-h1 h1 { margin-top: 24px !important; }
+.markdown-rendered .el-table + .el-h2 h2 { margin-top: 20px !important; }
+.markdown-rendered .el-table + .el-h3 h3 { margin-top: 16px !important; }
+.markdown-rendered .el-table + .el-h4 h4 { margin-top: 11.6px !important; }
+/* まだないノートへのリンクが、編集画面だけ二重に薄くなるのを防ぐ */
+.cm-s-obsidian .cm-line .is-unresolved { opacity: 1; }
+.theme-light .vertical-tab-header-group-title { color: rgb(125, 122, 117); }
+.is-live-preview .cm-line { overflow-wrap: anywhere; }
